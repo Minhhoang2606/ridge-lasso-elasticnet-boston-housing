@@ -1,0 +1,49 @@
+{
+  "random_state": 42,
+  "test_size": 0.25,
+  "n_total": 506,
+  "n_train": 379,
+  "n_test": 127,
+  "n_features": 12,
+  "feature_names": [
+    "CRIM",
+    "ZN",
+    "INDUS",
+    "CHAS",
+    "NOX",
+    "RM",
+    "AGE",
+    "DIS",
+    "RAD",
+    "TAX",
+    "PTRATIO",
+    "LSTAT"
+  ],
+  "cv_scheme": "5x5 RepeatedKFold (25 folds)",
+  "cv_total_folds": 25,
+  "approx_val_fold_size": 75.8,
+  "train_target": {
+    "n": 379,
+    "mean": 22.907915567282323,
+    "std": 9.429546081039085,
+    "median": 21.7,
+    "min": 5.0,
+    "max": 50.0,
+    "medv_50_count": 13,
+    "medv_50_pct": 3.430079155672823
+  },
+  "test_target": {
+    "n": 127,
+    "mean": 21.413385826771652,
+    "std": 8.401363855688583,
+    "median": 20.3,
+    "min": 5.0,
+    "max": 50.0,
+    "medv_50_count": 3,
+    "medv_50_pct": 2.3622047244094486
+  },
+  "ks_2samp_stat": 0.10502150291899529,
+  "ks_2samp_pvalue": 0.22460567259785738,
+  "smoke_check_ridge_cv_rmse": 5.106976505254844,
+  "smoke_check_ridge_nonzero_coefs": 12
+}

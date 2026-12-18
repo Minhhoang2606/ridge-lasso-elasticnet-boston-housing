@@ -1,0 +1,256 @@
+{
+  "raw_shape": [
+    506,
+    14
+  ],
+  "modeling_shape": [
+    506,
+    12
+  ],
+  "missing_count": 0,
+  "duplicate_count": 0,
+  "excluded_features": [
+    "B"
+  ],
+  "censoring": {
+    "medv_50_count": 16,
+    "medv_50_pct": 3.1620553359683794,
+    "medv_min": 5.0,
+    "medv_max": 50.0
+  },
+  "features": {
+    "CRIM": {
+      "description": "Per-capita crime rate by town",
+      "included_in_modeling": true,
+      "min": 0.00632,
+      "median": 0.25651,
+      "mean": 3.613523557312254,
+      "std": 8.60154510533249,
+      "max": 88.9762,
+      "range": 88.96988,
+      "skewness": 5.223148798243851,
+      "pearson_r_with_medv": -0.3883046085868116,
+      "spearman_rho_with_medv": -0.5588909488368801
+    },
+    "ZN": {
+      "description": "Share of residential land zoned for large lots (>25,000 sq ft)",
+      "included_in_modeling": true,
+      "min": 0.0,
+      "median": 0.0,
+      "mean": 11.363636363636363,
+      "std": 23.32245299451514,
+      "max": 100.0,
+      "range": 100.0,
+      "skewness": 2.225666322735431,
+      "pearson_r_with_medv": 0.360445342450543,
+      "spearman_rho_with_medv": 0.4381789640559852
+    },
+    "INDUS": {
+      "description": "Share of non-retail business acres per town",
+      "included_in_modeling": true,
+      "min": 0.46,
+      "median": 9.69,
+      "mean": 11.13677865612648,
+      "std": 6.860352940897585,
+      "max": 27.74,
+      "range": 27.279999999999998,
+      "skewness": 0.2950215678735117,
+      "pearson_r_with_medv": -0.4837251600283729,
+      "spearman_rho_with_medv": -0.5782553852030439
+    },
+    "CHAS": {
+      "description": "Charles River adjacency dummy (1 = bounds river, 0 = otherwise)",
+      "included_in_modeling": true,
+      "min": 0.0,
+      "median": 0.0,
+      "mean": 0.0691699604743083,
+      "std": 0.25399404134041037,
+      "max": 1.0,
+      "range": 1.0,
+      "skewness": 3.405904172058745,
+      "pearson_r_with_medv": 0.17526017719029843,
+      "spearman_rho_with_medv": 0.14061215382621473
+    },
+    "NOX": {
+      "description": "Nitric oxides concentration (parts per 10 million)",
+      "included_in_modeling": true,
+      "min": 0.385,
+      "median": 0.538,
+      "mean": 0.5546950592885376,
+      "std": 0.11587767566755595,
+      "max": 0.871,
+      "range": 0.486,
+      "skewness": 0.7293079225348787,
+      "pearson_r_with_medv": -0.4273207723732826,
+      "spearman_rho_with_medv": -0.5626088297953195
+    },
+    "RM": {
+      "description": "Average number of rooms per dwelling",
+      "included_in_modeling": true,
+      "min": 3.561,
+      "median": 6.2085,
+      "mean": 6.284634387351779,
+      "std": 0.7026171434153233,
+      "max": 8.78,
+      "range": 5.218999999999999,
+      "skewness": 0.4036121332887439,
+      "pearson_r_with_medv": 0.6953599470715395,
+      "spearman_rho_with_medv": 0.6335764254337745
+    },
+    "AGE": {
+      "description": "Share of owner-occupied units built prior to 1940",
+      "included_in_modeling": true,
+      "min": 2.9,
+      "median": 77.5,
+      "mean": 68.57490118577076,
+      "std": 28.148861406903617,
+      "max": 100.0,
+      "range": 97.1,
+      "skewness": -0.5989626398812962,
+      "pearson_r_with_medv": -0.37695456500459634,
+      "spearman_rho_with_medv": -0.5475616874543465
+    },
+    "DIS": {
+      "description": "Weighted distances to five Boston employment centers",
+      "included_in_modeling": true,
+      "min": 1.1296,
+      "median": 3.2074499999999997,
+      "mean": 3.795042687747036,
+      "std": 2.105710126627611,
+      "max": 12.1265,
+      "range": 10.9969,
+      "skewness": 1.0117805793009007,
+      "pearson_r_with_medv": 0.24992873408590385,
+      "spearman_rho_with_medv": 0.4458568541441564
+    },
+    "RAD": {
+      "description": "Index of accessibility to radial highways",
+      "included_in_modeling": true,
+      "min": 1.0,
+      "median": 5.0,
+      "mean": 9.549407114624506,
+      "std": 8.707259384239366,
+      "max": 24.0,
+      "range": 23.0,
+      "skewness": 1.0048146482182054,
+      "pearson_r_with_medv": -0.38162623063977796,
+      "spearman_rho_with_medv": -0.3467762570566875
+    },
+    "TAX": {
+      "description": "Full-value property tax rate per $10,000",
+      "included_in_modeling": true,
+      "min": 187.0,
+      "median": 330.0,
+      "mean": 408.2371541501976,
+      "std": 168.53711605495903,
+      "max": 711.0,
+      "range": 524.0,
+      "skewness": 0.6699559417950162,
+      "pearson_r_with_medv": -0.46853593356776707,
+      "spearman_rho_with_medv": -0.5624106263737141
+    },
+    "PTRATIO": {
+      "description": "Pupil-teacher ratio by town",
+      "included_in_modeling": true,
+      "min": 12.6,
+      "median": 19.05,
+      "mean": 18.455533596837945,
+      "std": 2.1649455237144406,
+      "max": 22.0,
+      "range": 9.4,
+      "skewness": -0.8023249268537809,
+      "pearson_r_with_medv": -0.5077866855375618,
+      "spearman_rho_with_medv": -0.5559046822691174
+    },
+    "B": {
+      "description": "Racial demographic proxy 1000(Bk - 0.63)^2 (excluded from modeling)",
+      "included_in_modeling": false,
+      "min": 0.32,
+      "median": 391.44,
+      "mean": 356.6740316205534,
+      "std": 91.29486438415783,
+      "max": 396.9,
+      "range": 396.58,
+      "skewness": -2.8903737121414483,
+      "pearson_r_with_medv": 0.33346081965706637,
+      "spearman_rho_with_medv": 0.18566412252480774
+    },
+    "LSTAT": {
+      "description": "Percentage of lower-status population",
+      "included_in_modeling": true,
+      "min": 1.73,
+      "median": 11.36,
+      "mean": 12.653063241106722,
+      "std": 7.141061511348571,
+      "max": 37.97,
+      "range": 36.24,
+      "skewness": 0.9064600935915368,
+      "pearson_r_with_medv": -0.7376627261740148,
+      "spearman_rho_with_medv": -0.8529141394922163
+    },
+    "MEDV": {
+      "description": "Median value of owner-occupied homes in $1,000s (target)",
+      "included_in_modeling": false,
+      "min": 5.0,
+      "median": 21.2,
+      "mean": 22.532806324110677,
+      "std": 9.197104087379818,
+      "max": 50.0,
+      "range": 45.0,
+      "skewness": 1.1080984082549072,
+      "pearson_r_with_medv": 0.9999999999999998,
+      "spearman_rho_with_medv": 1.0
+    }
+  },
+  "vif": {
+    "TAX": 9.002157663471797,
+    "RAD": 7.445300760069844,
+    "NOX": 4.369092622844795,
+    "INDUS": 3.9871806307570976,
+    "DIS": 3.954036641628298,
+    "AGE": 3.0882320397311975,
+    "LSTAT": 2.8707765008417514,
+    "ZN": 2.2984589077358097,
+    "RM": 1.9125324374368864,
+    "PTRATIO": 1.7970595931297793,
+    "CRIM": 1.7674859154310125,
+    "CHAS": 1.071167773758404
+  },
+  "collinear_pairs_ge_0_70": [
+    {
+      "feature_a": "RAD",
+      "feature_b": "TAX",
+      "pearson_r": 0.9102281885331865
+    },
+    {
+      "feature_a": "NOX",
+      "feature_b": "DIS",
+      "pearson_r": -0.7692301132258282
+    },
+    {
+      "feature_a": "INDUS",
+      "feature_b": "NOX",
+      "pearson_r": 0.7636514469209139
+    },
+    {
+      "feature_a": "AGE",
+      "feature_b": "DIS",
+      "pearson_r": -0.747880540868632
+    },
+    {
+      "feature_a": "NOX",
+      "feature_b": "AGE",
+      "pearson_r": 0.7314701037859592
+    },
+    {
+      "feature_a": "INDUS",
+      "feature_b": "TAX",
+      "pearson_r": 0.7207601799515422
+    },
+    {
+      "feature_a": "INDUS",
+      "feature_b": "DIS",
+      "pearson_r": -0.7080269887427675
+    }
+  ]
+}

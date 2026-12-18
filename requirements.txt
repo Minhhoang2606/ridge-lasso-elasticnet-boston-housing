@@ -1,0 +1,8 @@
+# Minimal runtime dependencies for reproducing data loading, EDA, CV benchmarks, and figures.
+# Tested on Python with scikit-learn 1.9.0 (uses root_mean_squared_error and integer LassoCV alphas).
+numpy>=2.4.6
+pandas>=2.3.3
+scipy>=1.17.1
+scikit-learn>=1.9.0
+matplotlib>=3.11.0
+seaborn>=0.13.2
