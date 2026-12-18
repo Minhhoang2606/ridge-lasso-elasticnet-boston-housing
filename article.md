@@ -96,6 +96,8 @@ y = df["MEDV"]
 
 ![Figure 2.1: Feature and Target Distributions](https://raw.githubusercontent.com/Minhhoang2606/ridge-lasso-elasticnet-boston-housing/main/figures/fig_2_1_distributions.png)
 
+*Figure 2.1: Distributions of the 12 modeling predictors and right-censored target MEDV (n = 506), highlighting severe positive skew and the 16 observations capped at 50.0.*
+
 Three structural properties stand out in **Table 2.1** and **Figure 2.1**:
 
 1. **Three-Order-of-Magnitude Scale Gaps:** Predictor ranges span from `0.49` (`NOX`: `0.39` to `0.87`) and `1.00` (`CHAS`) up to `524.00` (`TAX`: `187.00` to `711.00`). Because $L_1$ and $L_2$ penalties shrink raw $\beta_j$ values without normalizing units, fitting Ridge, Lasso, or Elastic Net on unscaled predictors artificially inflates the effective penalty on `NOX` and `CHAS` while leaving `TAX` almost untouched.
@@ -106,6 +108,8 @@ Three structural properties stand out in **Table 2.1** and **Figure 2.1**:
 
 ![Figure 2.2: Modeling Features vs. Median Home Value (MEDV)](https://raw.githubusercontent.com/Minhhoang2606/ridge-lasso-elasticnet-boston-housing/main/figures/fig_2_2_feature_vs_target.png)
 
+*Figure 2.2: Scatter plots of all 12 modeling predictors against MEDV with Pearson r and Spearman ρ, illustrating nonlinear curvature in LSTAT, RM, CRIM, and DIS.*
+
 Comparing Pearson $r$ against Spearman $\rho$ in **Figure 2.2** reveals clear curvature that a purely linear specification misses:
 - `LSTAT` is the strongest single predictor, yet its monotonic rank correlation ($\rho = -0.85$) is noticeably stronger than its linear correlation ($r = -0.74$) because `MEDV` decays convexly as `LSTAT` rises.
 - `CRIM` ($r = -0.39$ vs. $\rho = -0.56$), `DIS` ($r = 0.25$ vs. $\rho = 0.45$), and `NOX` ($r = -0.43$ vs. $\rho = -0.56$) show similar nonlinear compression at extreme values.
@@ -114,6 +118,8 @@ Comparing Pearson $r$ against Spearman $\rho$ in **Figure 2.2** reveals clear cu
 ### Multicollinearity Diagnostics (Correlation Matrix & VIF)
 
 ![Figure 2.3: Predictor and Target Correlation Matrix](https://raw.githubusercontent.com/Minhhoang2606/ridge-lasso-elasticnet-boston-housing/main/figures/fig_2_3_correlation_heatmap.png)
+
+*Figure 2.3: Pairwise Pearson correlation heatmap across predictors and MEDV, exposing the RAD–TAX (r = 0.91) and NOX–DIS–INDUS–AGE collinear clusters.*
 
 ```python
 import numpy as np
@@ -275,6 +281,8 @@ for name, est in models.items():
 
 ![Figure 4.1: Raw OLS Coefficients vs. Standardized Coefficients and CV Permutation Importance](https://raw.githubusercontent.com/Minhhoang2606/ridge-lasso-elasticnet-boston-housing/main/figures/fig_4_1_raw_vs_standardized_coefs.png)
 
+*Figure 4.1: Comparison of raw OLS coefficients, standardized OLS coefficients (per +1 SD shift), and 5-fold out-of-fold CV permutation importance on X_train (n = 379).*
+
 In linear regression, a raw coefficient $\beta_j$ answers: *"How much does `MEDV` change when predictor $x_j$ increases by **+1 raw unit**?"* Because raw units are arbitrary (analogous to measuring floor area in acres versus square feet, where the acre coefficient is 43,560× larger for the exact same information), a **+1 raw unit** shift means wildly different things across features:
 
 | Feature | Raw OLS Coef ($\beta_j$) | Feature SD ($\sigma_j$) | Meaning of a "+1 Raw Unit" Shift | Standardized Effect per +1 SD ($\beta_j \times \sigma_j$) |
@@ -291,6 +299,8 @@ In linear regression, a raw coefficient $\beta_j$ answers: *"How much does `MEDV
 ### Why Features Must Be Scaled—and Penalties Must Be Aligned or Tuned
 
 ![Figure 4.2: Scale Distortion Under Unscaled Ridge and Over-Regularization at alpha=1.0](https://raw.githubusercontent.com/Minhhoang2606/ridge-lasso-elasticnet-boston-housing/main/figures/fig_4_2_scale_distortion_shrinkage.png)
+
+*Figure 4.2: Scale distortion under unscaled Ridge(alpha=1.0) (Panel A) and over-regularization of Lasso/Elastic Net at alpha=1.0 due to 1/(2n) loss scaling (Panel B).*
 
 Putting regularization into practice properly requires fixing **two distinct pitfalls** exposed in **Figure 4.2**—**scale the features**, and **align or tune the penalties**:
 
@@ -399,6 +409,8 @@ ridge_yj_poly = build_linear_pipeline(
 
 ![Figure 5.1: Feature Engineering and Preprocessing Ablation Comparison](https://raw.githubusercontent.com/Minhhoang2606/ridge-lasso-elasticnet-boston-housing/main/figures/fig_5_1_ablation_comparison.png)
 
+*Figure 5.1: 5 × 5 repeated CV RMSE across all 7 preprocessing tiers (Panel A) and Train-vs-CV overfitting gaps between 12-feature linear and 90-feature degree-2 polynomial regimes (Panel B).*
+
 ### Key Empirical Findings & Preprocessing Selection
 
 **Table 5.1** and **Figure 5.1** reveal four clear lessons about where feature engineering and regularization each matter:
@@ -456,6 +468,8 @@ Tuning over the full `5 × 5` repeated CV surface improves every regularized fam
 
 ![Figure 6.1: Coefficient Regularization Paths in Degree-2 Polynomial Space](https://raw.githubusercontent.com/Minhhoang2606/ridge-lasso-elasticnet-boston-housing/main/figures/fig_6_1_regularization_paths.png)
 
+*Figure 6.1: Standardized coefficient regularization paths across log10(alpha) in 90-feature Tier C1 space, contrasting smooth L2 decay (Ridge), sequential L1 sparsity (Lasso), and sparse grouping (Elastic Net).*
+
 **Figure 6.1** contrasts how the three penalties govern coefficient trajectories as $\log_{10}(\alpha)$ increases across all `90` standardized polynomial terms:
 - **Panel A (Ridge — Smooth Shrinkage):** All `90` curves decay smoothly and asymptotically toward zero without ever crossing into exact sparsity. At $\alpha^* = 0.3935$, large opposing interaction weights (such as `RM * TAX` and `TAX * PTRATIO`) are reigned in together rather than dropped.
 - **Panel B (Lasso — Sequential Sparsity):** The $L_1$ corner condition forces weaker and redundant polynomial terms strictly to `0` one by one as $\alpha$ rises. At $\alpha^* = 0.0065$, `35` collinear terms are eliminated outright while strong nonlinear drivers such as `RM^2` persist deep into the high-penalty regime.
@@ -465,6 +479,8 @@ Tuning over the full `5 × 5` repeated CV surface improves every regularized fam
 
 ![Figure 6.2: Cross-Validation Error vs. Regularization Strength](https://raw.githubusercontent.com/Minhhoang2606/ridge-lasso-elasticnet-boston-housing/main/figures/fig_6_2_cv_error_vs_alpha.png)
 
+*Figure 6.2: 5 × 5 repeated CV RMSE tuning curves (±1 SE) across log10(alpha) for Ridge, Lasso (with active feature counts), and Elastic Net l1_ratio slices.*
+
 **Figure 6.2** maps out the classic U-shaped bias–variance curve across all three tuned models:
 - **Left of $\alpha^*$ (Under-Regularized / High Variance):** Letting $\alpha \rightarrow 0$ reproduces OLS's overfitting—CV RMSE climbs back toward `4.0+` while the `± 1 SE` band widens noticeably.
 - **At $\alpha^*$ (Optimal Balance):** Each model reaches a clean minimum around `3.54–3.56` RMSE (`Ridge` at `alpha = 0.39`, `Lasso` at `alpha = 0.0065` with ~`55` active terms shown on the top axis, and `Elastic Net` along the winning `l1_ratio = 0.9` slice at `alpha = 0.0039`).
@@ -473,6 +489,8 @@ Tuning over the full `5 × 5` repeated CV surface improves every regularized fam
 ### Surviving Features & Sparsity Structure
 
 ![Figure 6.3: Tuned Model Coefficients and Sparsity Breakdown](https://raw.githubusercontent.com/Minhhoang2606/ridge-lasso-elasticnet-boston-housing/main/figures/fig_6_3_tuned_coefs_and_sparsity.png)
+
+*Figure 6.3: Top 15 standardized polynomial coefficients (Panel A) and surviving active feature counts by term category across tuned Ridge, Lasso, and Elastic Net (Panel B).*
 
 Examining the surviving standardized terms in **Figure 6.3** explains *why* degree-2 polynomials paired with regularization capture housing prices far better than linear models:
 - **Panel A (Top 15 Polynomial Terms):** Both `RM^2` (`+7.82` Ridge, `+8.39` Lasso, `+7.91` Elastic Net) and `LSTAT^2` (`+5.44`, `+5.89`, `+5.67`) rank among the strongest drivers—directly capturing the convex curvature observed in Section 2's scatter plots (`Figure 2.2`). Key cross-feature interactions (`RM * TAX`, `TAX * PTRATIO`, `RM * RAD`, `CHAS * RM`, `RM * PTRATIO`) model how dwelling size and tax/school quality compound each other.
@@ -519,6 +537,8 @@ holdout_metrics = evaluate_holdout(final_pipe, X_train, y_train, X_test, y_test)
 
 ![Figure 7.1: Hold-Out Test Residual Diagnostics for Tuned Elastic Net vs. OLS Linear](https://raw.githubusercontent.com/Minhhoang2606/ridge-lasso-elasticnet-boston-housing/main/figures/fig_7_1_residual_diagnostics.png)
 
+*Figure 7.1: Hold-out test diagnostics (n = 127) for Tuned Elastic Net (Tier C1) vs. OLS Linear: Predicted vs. Actual, Residuals vs. Fitted, residual distributions, and Normal Q-Q plot.*
+
 **Figure 7.1** inspects the 127 hold-out predictions of the CV-selected **Tuned Elastic Net (`Tier C1`)** model against the linear OLS baseline:
 - **Panel A (Predicted vs. Actual):** Elastic Net (`green`) clusters noticeably tighter around the ideal $y = x$ diagonal than linear OLS (`grey`), especially across the mid-range (`MEDV` `12–35`). Two of the three censored test tracts (`MEDV = 50.0`) sit near the upper-right ceiling (`yhat = 48.7` and `45.9`), while the third (`Row #371`) falls far below the diagonal (`yhat = 26.8`).
 - **Panel B (Residuals vs. Fitted):** Most uncensored residuals lie symmetrically inside the `± 2 SD` band (`± 7.04`), showing that degree-2 polynomial terms successfully absorb the U-shaped curvature seen in linear models. The main exception is the isolated positive spike at `+23.15` (`Row #371`).
@@ -528,6 +548,8 @@ holdout_metrics = evaluate_holdout(final_pipe, X_train, y_train, X_test, y_test)
 ### Worst-Error Audit & Right-Censoring Sensitivity Track (`MEDV = 50.0`)
 
 ![Figure 7.2: Top 10 Largest Hold-Out Errors and Right-Censoring Sensitivity Analysis](https://raw.githubusercontent.com/Minhhoang2606/ridge-lasso-elasticnet-boston-housing/main/figures/fig_7_2_error_censoring_analysis.png)
+
+*Figure 7.2: Top 10 largest absolute hold-out errors for Tuned Elastic Net flagging MEDV = 50.0 tracts (Panel A) and right-censoring sensitivity across all 5 final pipelines (Panel B).*
 
 **Figure 7.2** dissects the largest hold-out misses and quantifies how the `MEDV = 50.0` ceiling distorts aggregate test metrics:
 
